@@ -28,6 +28,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <style>
+    /* On phones, tapping fast must not zoom. Every element needs it: on an iPhone a panel that scrolls goes back to zooming. */
+    * { touch-action: manipulation; }
     html, body { margin: 0; padding: 0; background: #0a1418; overflow: hidden; }
     canvas { display: block; }
   </style>
