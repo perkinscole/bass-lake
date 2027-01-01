@@ -755,6 +755,26 @@ function stopLoop(name) {
   }
 }
 
+// Brings the background sounds back after somebody has been in another app. A phone stops them then, and may leave one
+// that says it plays but stands still. If it won't start again by itself, the next touch does it.
+function wakeLoops() {
+  if (muted || document.hidden) return;
+  for (let loop of Object.values(activeLoops)) if (loop.paused) loop.play().catch(() => {});
+}
+function checkLoops() {
+  if (muted || document.hidden) return;
+  for (let loop of Object.values(activeLoops)) {
+    let stuck = !loop.paused && loop.readyState > 2 && loop.currentTime === loop.lastSeen;
+    loop.lastSeen = loop.currentTime;
+    if (stuck) loop.pause();
+  }
+  wakeLoops();
+}
+setInterval(checkLoops, 1500);
+for (let e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wakeLoops, { capture: true, passive: true });
+document.addEventListener('visibilitychange', wakeLoops);
+addEventListener('pageshow', wakeLoops);
+
 function setMuted(m) {
   muted = m;
   try { localStorage.setItem('bassLakeMuted', m ? '1' : '0'); } catch {}
