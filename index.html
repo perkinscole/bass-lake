@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Bass Lake</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -116,6 +116,10 @@
         <div class="ctrl-row"><span class="key">click</span> while a fish is on the line — reel it in</div>
         <div class="ctrl-row"><span class="key">1 / 2 / 3</span> switch fly</div>
         <div class="ctrl-row"><span class="key">scroll</span> zoom</div>
+      </div>
+      <div class="controls touch">
+        <div class="ctrl-row"><span class="key">stick</span> paddle and turn</div>
+        <div class="ctrl-row"><span class="key">cast</span> hold to false-cast, let go to deliver, and hold it to reel in a fish</div>
       </div>
 
       <div class="menu-actions">
@@ -621,6 +625,7 @@
       padding: 14px 18px;
       margin-bottom: 22px;
     }
+    #menu .controls.touch { display: none; }
     #menu .ctrl-row { padding: 3px 0; color: rgba(220, 230, 240, 0.85); }
     #menu .ctrl-row .key {
       display: inline-block;
@@ -745,8 +750,17 @@
       #menu .controls { padding: 10px 12px; margin-bottom: 16px; font-size: 12px; }
       #menu .ctrl-row .key { min-width: 44px; font-size: 11px; padding: 1px 6px; margin-right: 8px; }
 
-      /* On phones: secondary buttons stack in 2 columns, Cast Off full-width */
-      #menu .menu-actions { grid-template-columns: 1fr 1fr; }
+      /* No keyboard here: the touch controls instead */
+      #menu .controls:not(.touch) { display: none; }
+      #menu .controls.touch { display: block; }
+
+      /* On phones: secondary buttons stack in 2 columns. Cast Off is full-width and
+         stays at the bottom of the screen, however far the card still scrolls. */
+      #menu .menu-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+      #menu .menu-card > * { grid-column: 1 / -1; }
+      #menu .menu-actions { display: contents; }
+      #menu .menu-actions button { margin-bottom: 8px; }
+      #menu .menu-actions #start-button { position: sticky; bottom: 8px; z-index: 1; margin-bottom: 0; background: rgb(236, 205, 122); }
       #menu button {
         padding: 14px 8px;
         font-size: 12px;
@@ -754,6 +768,16 @@
         touch-action: manipulation;
       }
       #menu .menu-actions #start-button { padding: 16px; font-size: 15px; }
+    }
+    /* A phone on its side: lakes next to each other, and a small banner */
+    @media (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+      #menu .menu-card { padding: 10px 14px; }
+      #menu .menu-hero { width: 44px; height: 44px; }
+      #menu .menu-banner { margin-bottom: 8px; }
+      #menu .level-card { flex: 1 1 0; }
+      #menu .menu-actions #start-button { padding: 12px; }
+      /* The middle is too close to the top here: keep the line and fish bars on the screen */
+      #fight-ui { top: 10px !important; transform: translate(-50%, 0) !important; }
     }
 
     /* ---- FLY BOX ---- */
